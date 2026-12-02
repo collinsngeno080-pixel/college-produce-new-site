@@ -148,7 +148,7 @@ p { margin: 0; }
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .tool-card { border: 1px solid var(--sand); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 12px; background: var(--page); }
 .tool-card--soon { border-style: dashed; border-color: var(--sand-dark); background: var(--white); }
-.tool-card__logo { height: 96px; width: auto; max-width: 100%; object-fit: contain; align-self: flex-start; }
+.tool-card__logo { height: 96px; width: auto; max-width: 100%; object-fit: contain; align-self: center; }
 .tool-card__desc { font-size: 15px; line-height: 1.5; color: var(--text-2); }
 .tool-card__who { font-size: 13px; color: var(--text-4); }
 .tool-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
