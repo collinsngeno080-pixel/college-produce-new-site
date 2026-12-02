@@ -234,8 +234,14 @@ p { margin: 0; }
 }
 
 /* ---------- Video pop-up (How it works) ---------- */
-.video-modal { border: 0; padding: 0; background: transparent; width: min(960px, calc(100vw - 32px)); max-width: none; }
-.video-modal::backdrop { background: rgba(20, 22, 32, 0.82); }
+/* Width is also capped by the window height (minus the 64px title bar and a margin)
+   so the whole pop-up always fits on screen with no scrollbar. */
+.video-modal { border: 0; padding: 0; background: transparent; overflow: hidden; max-width: none; max-height: none;
+  width: min(960px, calc(100vw - 32px), calc((100vh - 64px - 48px) * 16 / 9)); }
+@supports (height: 100dvh) {
+  .video-modal { width: min(960px, calc(100vw - 32px), calc((100dvh - 64px - 48px) * 16 / 9)); }
+}
+.video-modal::backdrop { background: rgba(20, 22, 32, 0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .video-modal__box { background: var(--navy); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
 .video-modal__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 10px 10px 20px; color: var(--white); }
 .video-modal__title { font-size: 15px; font-weight: 600; }
