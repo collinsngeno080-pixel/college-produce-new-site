@@ -85,10 +85,25 @@ p { margin: 0; }
 .tools-menu { border-top: 1px solid var(--sand); background: var(--white); }
 .tools-menu[hidden] { display: none; }
 .tools-menu__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 20px; padding-bottom: 28px; }
-.tools-menu__item { text-decoration: none; color: var(--text); padding: 16px; border-radius: var(--radius); border: 1px solid var(--sand); display: flex; flex-direction: column; gap: 4px; }
-.tools-menu__item strong { color: var(--brown); }
-.tools-menu__item span { font-size: 14px; color: var(--text-3); }
-.tools-menu__item:hover { border-color: var(--green); }
+/* Tool tile: white logo panel + one-line description. Colours come from each
+   tool's logo, set per tool by the --<theme> modifiers below. */
+.tools-menu__item {
+  --tile-bg: #EEEEEE; --tile-border: #D6D6D6; --tile-text: #555555;
+  text-decoration: none; padding: 18px; border-radius: 12px;
+  background: var(--tile-bg); border: 1px solid var(--tile-border); color: var(--tile-text);
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tools-menu__item:hover { border-color: var(--tile-text); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+.tools-menu__item:focus-visible { outline: 3px solid var(--tile-text); outline-offset: 2px; }
+.tools-menu__logo { width: 100%; height: 92px; border-radius: 10px; background: var(--white); display: flex; align-items: center; justify-content: center; }
+.tools-menu__logo img { height: 72px; width: auto; max-width: 90%; object-fit: contain; }
+.tools-menu__line { font-size: 14px; font-weight: 600; color: var(--tile-text); }
+
+.tools-menu__item--exhibitpro    { --tile-bg: #E3EEF8; --tile-border: #B9D3EA; --tile-text: #0B4F86; }
+.tools-menu__item--filelabelpro  { --tile-bg: #FDEBDD; --tile-border: #F4C7A6; --tile-text: #8A3E0E; }
+.tools-menu__item--copiertabspro { --tile-bg: #E2E9EE; --tile-border: #B8C7D2; --tile-text: #0F3347; }
+.tools-menu__item--ebs           { --tile-bg: #EEEEEE; --tile-border: #D6D6D6; --tile-text: #555555; }
 
 /* ---------- Footer (shared, injected by js/components.js) ---------- */
 .site-footer { background: var(--navy); color: var(--white); }

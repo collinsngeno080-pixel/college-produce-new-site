@@ -8,11 +8,17 @@
    so the matching menu item is highlighted.
    ========================================================= */
 (function () {
+  // The ONE list of tools. Feeds the Tools dropdown and the footer's Tools column.
+  // `theme` picks the tile colours: .tools-menu__item--<theme> in css/styles.css.
   var TOOLS = [
-    { name: 'ExhibitPro', line: 'Exhibit labels and tabs', href: 'https://collegeproduce.com/exhibitpro' },
-    { name: 'FileLabelPro', line: 'File labels, no mail merge', href: 'https://collegeproduce.com/file-labelpro' },
-    { name: 'CopierTabsPro', line: 'File names to print-ready tabs', href: 'https://collegeproduce.com/copier-tabspro' },
-    { name: 'Exhibit Binder Studio', line: 'Coming soon', href: 'index.html#tools' }
+    { name: 'ExhibitPro', line: 'Exhibit labels and tabs', href: 'https://collegeproduce.com/exhibitpro',
+      logo: 'images/tools/exhibitpro.webp', theme: 'exhibitpro' },
+    { name: 'FileLabelPro', line: 'File labels, no mail merge', href: 'https://collegeproduce.com/file-labelpro',
+      logo: 'images/tools/filelabelpro.webp', theme: 'filelabelpro' },
+    { name: 'CopierTabsPro', line: 'File names to print-ready tabs', href: 'https://collegeproduce.com/copier-tabspro',
+      logo: 'images/tools/copiertabspro.webp', theme: 'copiertabspro' },
+    { name: 'Exhibit Binder Studio', line: 'Coming soon', href: 'index.html#tools',
+      logo: 'images/tools/exhibit-binder-studio.webp', theme: 'ebs' }
   ];
 
   var ICONS = {
@@ -46,7 +52,9 @@
       '<div class="tools-menu" id="tools-menu" hidden>' +
         '<div class="container tools-menu__grid">' +
           TOOLS.map(function (t) {
-            return '<a class="tools-menu__item" href="' + t.href + '"><strong>' + t.name + '</strong><span>' + t.line + '</span></a>';
+            return '<a class="tools-menu__item tools-menu__item--' + t.theme + '" href="' + t.href + '">' +
+              '<span class="tools-menu__logo"><img src="' + t.logo + '" alt="' + t.name + '"></span>' +
+              '<span class="tools-menu__line">' + t.line + '</span></a>';
           }).join('') +
         '</div>' +
       '</div>' +
