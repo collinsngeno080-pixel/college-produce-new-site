@@ -150,7 +150,7 @@ p { margin: 0; }
 .step p { font-size: 15px; line-height: 1.55; color: var(--text-2); }
 
 /* ---------- CTA band ---------- */
-.cta-band { background: var(--green); }
+.cta-band { background: var(--green-dark); }
 .cta-band__inner { padding-top: 72px; padding-bottom: 72px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
 .cta-band__copy { flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px; }
 .cta-band h2 { color: var(--white); font-size: 36px; font-weight: 800; }
