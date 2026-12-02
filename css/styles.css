@@ -146,15 +146,15 @@ p { margin: 0; }
 /* ---------- Home: tool cards ---------- */
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-.tool-card { border: 1px solid var(--sand); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 12px; background: var(--page); }
+.tool-card { border: 1px solid var(--sand); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; gap: 12px; background: var(--page); }
 .tool-card--soon { border-style: dashed; border-color: var(--sand-dark); background: var(--white); }
 .tool-card__logo { height: 96px; width: auto; max-width: 100%; object-fit: contain; align-self: center; }
 .tool-card__desc { font-size: 15px; line-height: 1.5; color: var(--text-2); }
 .tool-card__who { font-size: 13px; color: var(--text-4); }
-/* Buttons always sit side by side; in a very narrow card the label wraps inside the button instead */
-.tool-card__actions { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: auto; padding-top: 8px; }
-.tool-card__actions .btn { flex: 0 1 auto; min-width: 0; padding-left: 14px; padding-right: 14px; text-align: center; line-height: 1.25; }
-.tool-card__actions .btn--secondary { flex: none; white-space: nowrap; }
+/* Buttons sit side by side with their labels on one line. Compact sizing so both fit
+   in a 4-across card; only if a card is truly too narrow (small phones) do they stack. */
+.tool-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+.tool-card__actions .btn { flex: none; white-space: nowrap; font-size: 13px; padding: 11px 12px; }
 .badge { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
 .badge--live { color: var(--green); background: var(--green-tint); }
 .badge--early { color: var(--clay); background: var(--clay-tint); }
