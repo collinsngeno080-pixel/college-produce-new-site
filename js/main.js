@@ -38,21 +38,49 @@
     modal.close();
   }
 
+  var prevBtn = modal ? modal.querySelector('[data-video-prev]') : null;
+  var nextBtn = modal ? modal.querySelector('[data-video-next]') : null;
+  var steps = [];   // the "Watch" links of the tool currently playing
+  var current = -1; // index of the playing step within `steps`
+
+  // Load a step's video into the pop-up and update Previous / Next
+  function playStep(index) {
+    var link = steps[index];
+    if (!link) return;
+    current = index;
+    lastTrigger = link;
+    var id = encodeURIComponent(link.getAttribute('data-youtube'));
+    var row = link.closest('li');
+    var label = row ? row.querySelector('.step-list__label') : null;
+    title.textContent = label ? label.textContent : '';
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+      '?autoplay=1&rel=0&modestbranding=1" title="' + (title.textContent || 'Video').replace(/"/g, '&quot;') +
+      '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    if (prevBtn) prevBtn.hidden = index === 0;
+    if (nextBtn) nextBtn.hidden = index === steps.length - 1;
+    // Keep keyboard focus inside the pop-up if the focused button just got hidden
+    var focused = document.activeElement;
+    if (focused && focused.hidden) {
+      var other = focused === nextBtn ? prevBtn : nextBtn;
+      if (other && !other.hidden) other.focus();
+      else modal.querySelector('[data-video-close]').focus();
+    }
+  }
+
   if (modal && frame && typeof modal.showModal === 'function') {
     document.querySelectorAll('[data-youtube]').forEach(function (link) {
       link.addEventListener('click', function (e) {
         e.preventDefault();
-        lastTrigger = link;
-        var id = encodeURIComponent(link.getAttribute('data-youtube'));
-        var row = link.closest('li');
-        var label = row ? row.querySelector('.step-list__label') : null;
-        title.textContent = label ? label.textContent : '';
-        frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
-          '?autoplay=1&rel=0&modestbranding=1" title="' + (title.textContent || 'Video').replace(/"/g, '&quot;') +
-          '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-        modal.showModal();
+        // Previous / Next move through the steps of the same tool only
+        var list = link.closest('ol, ul');
+        steps = list ? Array.prototype.slice.call(list.querySelectorAll('[data-youtube]')) : [link];
+        playStep(steps.indexOf(link));
+        if (!modal.open) modal.showModal();
       });
     });
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { playStep(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { playStep(current + 1); });
 
     // Close: X button, click outside the video, or Esc (built into <dialog>)
     modal.querySelector('[data-video-close]').addEventListener('click', closeVideo);
