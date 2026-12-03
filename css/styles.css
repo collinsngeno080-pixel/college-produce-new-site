@@ -155,6 +155,7 @@ p { margin: 0; }
    in a 4-across card; only if a card is truly too narrow (small phones) do they stack. */
 .tool-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
 .tool-card__actions .btn { flex: none; white-space: nowrap; font-size: 13px; padding: 11px 12px; }
+.tool-card--soon .tool-card__actions { justify-content: center; }
 .badge { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
 .badge--live { color: var(--green); background: var(--green-tint); }
 .badge--early { color: var(--clay); background: var(--clay-tint); }
