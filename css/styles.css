@@ -138,6 +138,16 @@ p { margin: 0; }
 .results-photo__card span { font-size: 12px; color: var(--text-4); }
 .results-photo__note { font-size: 15px; color: var(--brown); font-weight: 600; max-width: 380px; }
 
+/* Hero fills exactly the first screen on laptops and desktops (where text and
+   video box sit side by side), so "The gap we fill" starts below the fold.
+   --header-h is measured by js/main.js; 89px is the fallback. Text sizes and
+   spacing are unchanged; min-height (not height) lets very short windows scroll
+   instead of cutting anything off. Phones and narrow windows keep the normal layout. */
+@media (min-width: 1100px) {
+  .hero { min-height: calc(100vh - var(--header-h, 89px)); display: flex; align-items: center; }
+  .hero > .hero__inner { width: 100%; }
+}
+
 /* ---------- Home: the gap ---------- */
 .split { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
 .split__title { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -145,7 +155,19 @@ p { margin: 0; }
 
 /* ---------- Home: tool cards ---------- */
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
-.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+/* Tools row: scrolls sideways (arrows, swipe or trackpad); the next card peeks in at the edge */
+.tool-grid { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 4px 16px; margin: 0 -4px; scrollbar-width: none; }
+.tool-grid::-webkit-scrollbar { display: none; }
+/* Card width is a share of the row, so about 3 cards show and the 4th peeks in on any
+   screen width; the row therefore always scrolls. 280px floor keeps cards readable. */
+.tool-grid > .tool-card { flex: 0 0 max(280px, calc((100% - 60px) / 3.3)); max-width: 85%; min-height: 440px; scroll-snap-align: start; }
+.tool-grid > .tool-card { padding: 32px 28px; gap: 18px; }
+.tool-grid .tool-card__logo { height: 130px; margin: 8px 0; }
+.tool-grid:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.tool-scroll-arrows { display: flex; gap: 10px; }
+.tool-scroll-arrow { width: 48px; height: 48px; border-radius: 24px; border: 1px solid var(--sand-dark); background: var(--white); color: var(--brown); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.tool-scroll-arrow:hover { border-color: var(--brown); }
+.tool-scroll-arrow:disabled { opacity: 0.4; cursor: default; }
 .tool-card { border: 1px solid var(--sand); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; gap: 12px; background: var(--page); }
 .tool-card--soon { border-style: dashed; border-color: var(--sand-dark); background: var(--white); }
 .tool-card__logo { height: 96px; width: auto; max-width: 100%; object-fit: contain; align-self: center; }

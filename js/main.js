@@ -2,6 +2,14 @@
    Page behaviour. Load AFTER js/components.js.
    ========================================================= */
 (function () {
+  // Tell the CSS how tall the header is, so the home hero fills exactly one screen
+  var header = document.querySelector('.site-header');
+  function setHeaderHeight() {
+    if (header) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  }
+  setHeaderHeight();
+  window.addEventListener('resize', setHeaderHeight);
+
   // Tools dropdown in the menu
   var toggle = document.querySelector('[data-tools-toggle]');
   var menu = document.getElementById('tools-menu');
@@ -93,4 +101,27 @@
     });
   }
   // (Browsers without <dialog> support simply follow the link to YouTube.)
+
+  // Tools row on the home page: arrow buttons scroll it sideways by one card
+  var track = document.querySelector('[data-tool-track]');
+  var arrows = document.querySelectorAll('[data-tool-scroll]');
+  if (track && arrows.length) {
+    var updateArrows = function () {
+      var max = track.scrollWidth - track.clientWidth - 6;
+      arrows.forEach(function (btn) {
+        var dir = Number(btn.getAttribute('data-tool-scroll'));
+        btn.disabled = dir < 0 ? track.scrollLeft <= 6 : track.scrollLeft >= max;
+      });
+    };
+    arrows.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = track.querySelector('.tool-card');
+        var stepPx = card ? card.getBoundingClientRect().width + 20 : 350;
+        track.scrollBy({ left: Number(btn.getAttribute('data-tool-scroll')) * stepPx, behavior: 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+  }
 })();

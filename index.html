@@ -16,7 +16,7 @@
   <main id="main">
 
     <!-- HERO -->
-    <section class="section--white">
+    <section class="section--white hero">
       <div class="container hero__inner">
         <div class="hero__copy">
           <span class="eyebrow">Trial-prep tools for litigation teams</span>
@@ -70,8 +70,16 @@
       <div class="container">
         <div class="section-head">
           <h2 class="h2">The College Produce tools</h2>
+          <div class="tool-scroll-arrows">
+            <button class="tool-scroll-arrow" type="button" data-tool-scroll="-1" aria-label="Previous tools">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="tool-scroll-arrow" type="button" data-tool-scroll="1" aria-label="More tools">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="tool-grid">
+        <div class="tool-grid" data-tool-track role="region" aria-label="College Produce tools, scroll sideways for more" tabindex="0">
 
           <article class="tool-card">
             <span class="badge badge--live">Available now</span>
