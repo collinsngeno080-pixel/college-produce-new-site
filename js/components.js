@@ -47,8 +47,19 @@
           '<a class="social-icon" href="https://web.facebook.com/profile.php?id=61587514605022" aria-label="College Produce on Facebook">' + ICONS.facebook + '</a>' +
           '<a class="social-icon" href="https://www.instagram.com/collegeproducetools" aria-label="College Produce on Instagram">' + ICONS.instagram + '</a>' +
           '<a class="social-icon" href="https://www.linkedin.com/company/112228917/" aria-label="College Produce on LinkedIn">' + ICONS.linkedin + '</a>' +
-        '</div>' +
+          '</div>' +
+          '<button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+          '</button>' +
       '</div>' +
+        '<nav class="mobile-menu" id="mobile-menu" hidden aria-label="Mobile main">' +
+          '<div class="container mobile-menu__links">' +
+            '<button class="mobile-menu__link" type="button" data-tools-toggle aria-expanded="false" aria-controls="tools-menu">Tools</button>' +
+            '<a class="mobile-menu__link" href="how-it-works.html"' + current('how') + '>How it works</a>' +
+            '<a class="mobile-menu__link" href="about.html"' + current('about') + '>About</a>' +
+            '<a class="mobile-menu__link" href="contact.html"' + current('contact') + '>Contact</a>' +
+          '</div>' +
+        '</nav>' +
       '<div class="tools-menu" id="tools-menu" hidden>' +
         '<div class="container tools-menu__grid">' +
           TOOLS.map(function (t) {
@@ -84,7 +95,7 @@
           '</div>' +
           '<div class="site-footer__col">' +
             '<span class="site-footer__heading">CONTACT</span>' +
-            '<a href="tel:+12393323369">239-332-3369</a>' +   /* TODO: confirm public number */
+            '<a href="tel:+13057019894">305-701-9894</a>' +
             '<a href="mailto:info@collegeproduce.com">info@collegeproduce.com</a>' +
             '<address class="site-footer__address">150 SE 2nd Ave, Suite 329<br>Miami, FL 33131</address>' +
           '</div>' +

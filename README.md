@@ -56,7 +56,7 @@ The files link to each other by file name. On the live site, map them as:
    - `/assets/exhibit_pro_logo-B635LGj5.png`, `/assets/fl-logo-CEDxq763.png`, `/assets/ct-logo-FKrA57w2.png`, `/assets/ebs-logo-DjmJj-_7.png` (tool logos)
 2. **Home page photo.** Replace the placeholder in the home page's top section with a photo of the finished results (labelled exhibits, file labels and printed tabs).
 3. **About page.** Kris to supply the founding story, a short bio and a photo (marked with `[ ]`).
-4. **Phone number.** Confirm the public number. The site uses 239-332-3369; Kris's email signature uses 239-253-1250.
+4. **Phone number.** Done. The site uses 305-701-9894.
 5. **Contact form.** Connect the form's `action`/`method` to the same form handler `/contact` uses today. The fields and their names are unchanged.
 6. **Privacy Policy link.** On the current live contact form, "Privacy Policy" opens the ExhibitPro Terms page. In this code it points to `/privacy`.
 7. **How it works videos.** The overview videos load from the existing files on collegeproduce.com. The 12 YouTube step videos open in a pop-up. Test each one on the live site, and make sure embedding is allowed on each video in YouTube Studio.

@@ -81,6 +81,8 @@ p { margin: 0; }
 .social-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--radius-sm); color: var(--clay); }
 .social-icon svg { width: 22px; height: 22px; fill: currentColor; }
 .social-icon:hover { background: var(--page); color: var(--brown); }
+.mobile-menu-toggle { display: none; }
+.mobile-menu { display: none; }
 
 .tools-menu { border-top: 1px solid var(--sand); background: var(--white); }
 .tools-menu[hidden] { display: none; }
@@ -132,6 +134,7 @@ p { margin: 0; }
 .quick-links a { font-weight: 600; text-decoration: none; padding: 8px 10px; border-radius: 6px; background: var(--page); }
 .hero__media { flex: 1 1 480px; min-width: 0; }
 .results-photo { min-height: 440px; border-radius: var(--radius-xl); background: var(--sand); border: 1px dashed #B8AE9C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 32px; text-align: center; }
+.hero__video { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); background: var(--sand); }
 .results-photo__cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .results-photo__card { background: var(--white); border-radius: 12px; padding: 18px 16px; width: 140px; display: flex; flex-direction: column; gap: 8px; align-items: center; box-shadow: 0 8px 20px rgba(78,57,40,0.10); }
 .results-photo__card strong { font-size: 14px; color: var(--brown); }
@@ -265,13 +268,47 @@ p { margin: 0; }
   .quote-band blockquote { font-size: 32px; }
 }
 @media (max-width: 600px) {
-  .container { padding-left: 20px; padding-right: 20px; }
+  .container { padding-left: 16px; padding-right: 16px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
-  .site-nav { order: 3; flex-basis: 100%; justify-content: flex-start; }
-  .tools-menu__grid { grid-template-columns: 1fr; }
+  .site-header__bar { min-height: 60px; flex-wrap: nowrap; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+  .site-header__logo { margin-right: auto; }
+  .site-header__logo img { height: 44px; }
+  .site-nav,
+  .site-header__social { display: none; }
+  .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--sand-dark); border-radius: var(--radius-sm); background: var(--white); color: var(--brown); }
+  .mobile-menu-toggle svg { width: 24px; height: 24px; }
+  .mobile-menu { display: block; border-top: 1px solid var(--sand); background: var(--white); }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu__links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-top: 8px; padding-bottom: 8px; }
+  .mobile-menu__link { min-height: 44px; display: flex; align-items: center; padding: 10px 12px; border: 0; border-radius: var(--radius-sm); background: var(--page); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .mobile-menu__link[aria-current="page"] { color: var(--brown); background: var(--green-tint); }
+  .tools-menu__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+  .tools-menu { max-height: calc(100dvh - 60px); overflow-y: auto; }
+  .tools-menu__item { min-height: 44px; padding: 8px; gap: 6px; }
+  .tools-menu__logo { height: 56px; }
+  .tools-menu__logo img { height: 44px; }
+  .tools-menu__line { font-size: 12px; line-height: 1.25; }
   .h1 { font-size: 36px; }
-  .contact-form { padding: 24px; }
+  .h2 { font-size: 30px; }
+  .page-intro__inner { padding: 56px 16px 48px; }
+  .contact { padding-top: 40px; padding-bottom: 64px; gap: 32px; }
+  .contact-form { padding: 20px 16px; }
+  .form-row { grid-template-columns: 1fr; gap: 16px; }
+  .form-field input,
+  .form-field textarea { font-size: 16px; min-height: 44px; }
+  .form-check { min-height: 44px; align-items: center; }
+  .form-check input { width: 18px; height: 18px; }
+  .contact__value { display: inline-flex; align-items: center; min-height: 44px; }
+  .btn { min-height: 44px; }
+  .chip,
+  .quick-links a,
+  .text-link { min-height: 44px; align-items: center; display: inline-flex; }
   .founder__photo { flex-basis: 100%; }
+  .tool-grid > .tool-card { flex-basis: min(280px, calc(100vw - 32px)); max-width: calc(100vw - 32px); }
+  .tool-card__actions .btn { min-height: 44px; }
+  .tool-scroll-arrow { width: 44px; height: 44px; }
+  .site-footer__bottom a,
+  .site-footer__col a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 
 /* ---------- Video pop-up (How it works) ---------- */
