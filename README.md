@@ -57,7 +57,7 @@ The files link to each other by file name. On the live site, map them as:
 2. **Home page photo.** Replace the placeholder in the home page's top section with a photo of the finished results (labelled exhibits, file labels and printed tabs).
 3. **About page.** Kris to supply the founding story, a short bio and a photo (marked with `[ ]`).
 4. **Phone number.** Done. The site uses 305-701-9894.
-5. **Contact form.** `js/main.js` sends each request to `collegeproduce.com/api/send-email` (the emails `/contact` sends today) and to HubSpot with the Forms API (portal 243506781), the same way the Lit & More form does, then shows a thank-you message. To do: put the ID of the HubSpot form "College Produce - Contact Form" in `HS_FORM` in `js/main.js`. Until then only the emails are sent.
+5. **Contact form.** `js/main.js` sends each request to `collegeproduce.com/api/send-email` (the emails `/contact` sends today) and to HubSpot with the Forms API (portal 243506781), the same way the Lit & More form does, then shows a thank-you message. The HubSpot form is "College Produce - Contact Form" (`HS_FORM` in `js/main.js`).
 6. **Privacy Policy link.** On the current live contact form, "Privacy Policy" opens the ExhibitPro Terms page. In this code it points to `/privacy`.
 7. **How it works videos.** The overview videos load from the existing files on collegeproduce.com. The 12 YouTube step videos open in a pop-up. Test each one on the live site, and make sure embedding is allowed on each video in YouTube Studio.
 8. **Tool links.** Tool cards link to the existing tool pages and sign-up pages on collegeproduce.com. Check they're still correct.
