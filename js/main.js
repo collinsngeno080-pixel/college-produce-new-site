@@ -143,4 +143,72 @@
     window.addEventListener('resize', updateArrows);
     updateArrows();
   }
+  // Contact form. Each request goes two places, the same way the FileLabelPro form works:
+  //  1. collegeproduce.com/api/send-email: the email to info@collegeproduce.com and the
+  //     thank-you email to the visitor (what collegeproduce.com/contact does today).
+  //  2. HubSpot (portal 243506781) with the Forms API, so the lead lands in the CRM, the
+  //     same way the Lit & More form does. Left side is the input name, right side the
+  //     HubSpot property internal name.
+  // The visitor sees the thank-you message if either one goes through.
+  var form = document.getElementById('contact-form');
+  if (form) {
+    var EMAIL_API = 'https://collegeproduce.com/api/send-email';
+    var HS_PORTAL = '243506781';
+    var HS_FORM = ''; // TODO: ID of the HubSpot form "College Produce - Contact Form"
+    var FIELDS = [['firstName', 'firstname'], ['lastName', 'lastname'], ['email', 'email'], ['phone', 'phone'], ['message', 'message']];
+    var sendBtn = document.getElementById('form-send');
+    var sendErr = document.getElementById('form-error');
+    var thanks = document.getElementById('form-thanks');
+    var hutk = function () {
+      var m = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    };
+    var ok = function (r) {
+      if (!r.ok) throw new Error(r.url + ' ' + r.status);
+      return true;
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendErr.hidden = true;
+      var values = {};
+      FIELDS.forEach(function (f) { values[f[0]] = (form.elements[f[0]].value || '').trim(); });
+
+      var sends = [fetch(EMAIL_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values)
+      }).then(ok)];
+
+      if (HS_FORM) {
+        // Blank optional fields are left out so they don't wipe a value HubSpot already holds
+        var fields = FIELDS.filter(function (f) { return values[f[0]]; }).map(function (f) {
+          return { objectTypeId: '0-1', name: f[1], value: values[f[0]] };
+        });
+        var context = { pageUri: location.href, pageName: document.title };
+        var tk = hutk();
+        if (tk) context.hutk = tk;
+        sends.push(fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + HS_PORTAL + '/' + HS_FORM, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: fields, context: context })
+        }).then(ok));
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending…';
+      Promise.all(sends.map(function (p) {
+        return p.then(function () { return true; }, function (err) { console.error('[contact form]', err); return false; });
+      })).then(function (results) {
+        if (results.indexOf(true) === -1) throw new Error('not sent');
+        form.hidden = true;
+        thanks.hidden = false;
+        thanks.focus();
+      }).catch(function () {
+        sendErr.hidden = false;
+      }).then(function () {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send request';
+      });
+    });
+  }
 })();
